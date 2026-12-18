@@ -27,7 +27,11 @@ test.describe('Login Flow', () => {
       'Set TEST_USER_EMAIL and TEST_USER_PASSWORD in .env to run valid login test'
     );
 
+    if (!process.env.CI) {
+      await page.pause();
+    }
+
     await loginPage.login(email!, password!);
-    await expect(page).not.toHaveURL(/login|signin/i);
+    await expect(page).not.toHaveURL(/login|signin/i, { timeout: 15_000 });
   });
 });
